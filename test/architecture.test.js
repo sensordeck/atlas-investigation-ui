@@ -29,6 +29,6 @@ test('frozen artifact count, manifest version, and SHA-256 are presented',()=>{
   assert.equal(manifest.artifact_count,14);
   assert.equal(manifest.baseline_version,'v0.1.0');
   assert.match(manifest.ui_snapshot.sha256,/^[a-f0-9]{64}$/);
-  for(const binding of ['manifest.source_artifacts','manifest.baseline_version','manifest.ui_snapshot.sha256','14 frozen artifacts'])assert.ok(app.includes(binding),`missing UI binding: ${binding}`);
+  for(const binding of ['manifest.source_artifacts','manifest.baseline_version','manifest.ui_snapshot.sha256','14 artifacts listed in frozen manifest'])assert.ok(app.includes(binding),`missing UI binding: ${binding}`);
   assert.match(html,/id="provenance-drawer"/);
 });

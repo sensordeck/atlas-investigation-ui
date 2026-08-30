@@ -26,7 +26,7 @@
       <div class="panel-title"><div><p class="eyebrow">REF INVESTIGATION QUEUE</p><h2>Runtime signals</h2></div><span class="count">1 FROZEN</span></div>
       <label class="search"><span aria-hidden="true">⌕</span><input id="case-search" type="search" placeholder="Search REF investigations" aria-label="Search investigations"></label>
       <div id="case-list" class="case-list"></div>
-      <div class="scope-card"><span>INVESTIGATION PROGRESS</span><strong>6 / 10 stages completed</strong><div class="scope-progress" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="6"><i></i></div><p>Current: Tier Candidate<br>Next: Generate Sensor Engagement Pack EGP</p></div>
+      <div class="scope-card"><span>INVESTIGATION PROGRESS</span><strong>Stage 6 of 10 · 5 completed</strong><div class="scope-progress" role="progressbar" aria-label="Completed stages" aria-valuemin="0" aria-valuemax="10" aria-valuenow="5"><i></i></div><p>Current: Tier Candidate<br>Next: Generate Sensor Engagement Pack EGP</p></div>
     </aside>
     <section class="workspace" data-layout-column="workspace" aria-label="Investigation workspace">
       <div class="workspace-head"><div><p class="eyebrow" id="page-eyebrow">ATLAS INVESTIGATION WORKSPACE</p><h1 id="page-title">Runtime investigation</h1><p id="page-subtitle"></p></div><div class="head-controls"><div class="view-switcher" aria-label="Data boundary"><button type="button" data-view="oem" class="active">OEM View</button><button type="button" data-view="fae">Sensor FAE View</button></div><span id="case-status" class="status">FROZEN</span></div></div>
@@ -38,7 +38,7 @@
     </section>
     <aside class="assistant-rail" data-layout-column="assist" aria-label="Read-only investigation assistant"><div class="assistant-head"><span class="spark" aria-hidden="true">✦</span><div><p class="eyebrow">ATLAS INVESTIGATION ASSIST</p><h2>Atlas Investigation Assistant</h2></div><i>LOCAL</i></div><div class="assistant-note"><b>REVIEW SUPPORT · READ ONLY</b><p>Explains the selected frozen snapshot, artifact fields, and investigation flow. Its answers support review only; it cannot infer root cause, modify artifacts, approve findings, or perform governance actions.</p></div><div id="chat" class="chat" aria-live="polite"></div><div id="suggestions" class="suggestions"></div></aside>
   </main>
-  <dialog id="provenance-drawer"><div class="drawer-head"><div><p class="eyebrow">DATA SOURCE / PROVENANCE</p><h2 id="provenance-title">Source & integrity</h2></div><button type="button" id="provenance-close" aria-label="Close">×</button></div><div id="provenance-content"></div></dialog>
+  <dialog id="provenance-drawer"><div class="drawer-head"><div><p class="eyebrow">DATA SOURCE / PROVENANCE</p><h2 id="provenance-title">Source & frozen manifest</h2></div><button type="button" id="provenance-close" aria-label="Close">×</button></div><div id="provenance-content"></div></dialog>
   <script type="module" src="/app.js"></script>
 </body>
 </html>

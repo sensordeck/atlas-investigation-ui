@@ -26,7 +26,7 @@ test('all 14 artifact references are complete and uniquely represented',()=>{
 
 test('version, hash, origin, and sanitization are visible in the static UI',async()=>{
   const text=(await readFile('public/index.html','utf8'))+(await readFile('public/app.js','utf8'));
-  for(const value of ['Atlas v0.1.0 frozen baseline · sanitized static demo · not live data','Atlas v0.1.0 冻结基线 · 已脱敏静态演示 · 非实时数据','Snapshot SHA-256','快照 SHA-256','source_directory','ui_snapshot.sha256','sanitization'])assert.ok(text.includes(value),`missing visible binding: ${value}`);
+  for(const value of ['Atlas v0.1.0 frozen baseline · sanitized static demo · not live data','Atlas v0.1.0 冻结基线 · 已脱敏静态演示 · 非实时数据','Declared snapshot SHA-256','清单声明的快照 SHA-256','source_directory','ui_snapshot.sha256','sanitization'])assert.ok(text.includes(value),`missing visible binding: ${value}`);
 });
 
 test('UI reads only the frozen files and declares the offline boundary',async()=>{

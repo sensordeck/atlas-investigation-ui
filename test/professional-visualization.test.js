@@ -11,10 +11,28 @@ const [html,app,css,build]=await Promise.all([
 
 test('command strip presents only snapshot-backed governance metrics',()=>{
   assert.match(html,/id="command-strip"/);
-  for(const value of ['Investigation progress','Evidence integrity','Selected view','Decision authority','调查进度','证据完整性','当前查看','结论权限'])assert.ok(app.includes(value),`missing command metric: ${value}`);
+  for(const value of ['Investigation progress','Frozen manifest','Selected view','Decision authority','调查进度','冻结清单','当前查看','结论权限'])assert.ok(app.includes(value),`missing command metric: ${value}`);
   assert.match(app,/14 \/ 14/);
   assert.match(app,/Human only/);
   assert.match(app,/仅限人工/);
+});
+
+test('progress labels match five completed stages with stage six current',()=>{
+  assert.match(app,/Stage 6 of 10/);
+  assert.match(app,/第 6\/10 阶段/);
+  assert.match(app,/5 completed/);
+  assert.match(app,/已完成 5 个阶段/);
+  assert.match(app,/aria-valuenow="5"/);
+  assert.doesNotMatch(app,/6 \/ 10 stages completed|已完成 6 \/ 10/);
+  assert.match(css,/\.scope-progress i, \.mini-progress i\s*\{[^}]*width:\s*50%/s);
+});
+
+test('manifest coverage does not claim browser-side hash verification',()=>{
+  assert.match(app,/14\/14 listed in frozen manifest/);
+  assert.match(app,/冻结清单已列出 14\/14 项/);
+  assert.match(app,/SHA-256 listed/);
+  assert.match(app,/已列出 SHA-256/);
+  assert.doesNotMatch(app,/14 artifacts verified|14 个工件已校验|SHA-256 ✓/);
 });
 
 test('artifact source paths use a separated bilingual metadata rail',()=>{
@@ -42,14 +60,19 @@ test('assistant suggestions provide bounded local review responses',()=>{
 test('responsive layout removes the former desktop-only minimum width',()=>{
   assert.match(css,/body\s*\{[^}]*min-width:\s*0/s);
   assert.match(css,/@media \(max-width: 1180px\)/);
+  assert.match(css,/@media \(max-width: 1180px\)[\s\S]*?\.header-actions \.official-link\s*\{[^}]*display:\s*inline-flex/s);
+  assert.match(css,/@media \(max-width: 900px\) and \(min-width: 761px\)/);
   assert.match(css,/@media \(max-width: 760px\)/);
   assert.match(css,/@media \(max-width: 430px\)/);
+  assert.match(css,/\.header-actions #back-link\s*\{[^}]*display:\s*inline-flex/s);
+  assert.doesNotMatch(css,/\.header-actions #back-link\s*\{[^}]*display:\s*none/s);
   assert.match(css,/prefers-reduced-motion/);
 });
 
 test('build emits locale-specific document metadata and official-site handoff links',()=>{
   assert.match(build,/zh-CN/);
   assert.match(build,/rel="canonical"/);
+  assert.match(build,/localizedIndex\(route==='zh'\?'zh':'en',route\)/);
   assert.match(html,/hreflang="en"/);
   assert.match(html,/hreflang="zh-CN"/);
   assert.ok(app.includes('https://sensordeck.tech/zh/demo'));

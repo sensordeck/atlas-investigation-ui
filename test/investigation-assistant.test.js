@@ -10,7 +10,7 @@ const readUi=async()=>({
 test("queue shows the current investigation progress",async()=>{
   const {app,html}=await readUi();
   assert.match(app,/调查进度/);
-  assert.match(app,/已完成 6 \/ 10 个阶段/);
+  assert.match(app,/第 6\/10 阶段 · 已完成 5 个阶段/);
   assert.match(app,/当前：层级候选/);
   assert.match(app,/下一步：生成传感器协作包 EGP/);
   assert.match(html,/INVESTIGATION PROGRESS/);
