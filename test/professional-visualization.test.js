@@ -30,8 +30,9 @@ test('progress labels match five completed stages with stage six current',()=>{
 test('manifest coverage does not claim browser-side hash verification',()=>{
   assert.match(app,/14\/14 listed in frozen manifest/);
   assert.match(app,/冻结清单已列出 14\/14 项/);
-  assert.match(app,/SHA-256 listed/);
-  assert.match(app,/已列出 SHA-256/);
+  assert.match(app,/class="hash-disclosure"/);
+  assert.match(app,/View SHA-256/);
+  assert.match(app,/查看 SHA-256/);
   assert.doesNotMatch(app,/14 artifacts verified|14 个工件已校验|SHA-256 ✓/);
 });
 
@@ -40,6 +41,8 @@ test('artifact source paths use a separated bilingual metadata rail',()=>{
   assert.ok(app.includes("'来源文件':'Source file'"));
   assert.match(css,/\.snapshot-card \.card-head\s*\{[^}]*border-bottom:\s*0/s);
   assert.match(css,/\.snapshot-card \.frozen-source\s*\{[^}]*margin:\s*14px 0/s);
+  assert.match(css,/\.snapshot-card \.frozen-source code\s*\{[^}]*overflow-wrap:\s*anywhere[^}]*white-space:\s*normal/s);
+  assert.doesNotMatch(css,/\.snapshot-card \.frozen-source code\s*\{[^}]*(?:text-overflow:\s*ellipsis|white-space:\s*nowrap)/s);
 });
 
 test('lifecycle distinguishes completed, current, next, and pending states',()=>{
@@ -53,8 +56,19 @@ test('lifecycle distinguishes completed, current, next, and pending states',()=>
 test('assistant suggestions provide bounded local review responses',()=>{
   assert.match(app,/function assistantReply/);
   assert.match(app,/data-prompt/);
+  assert.match(app,/insertAdjacentHTML\('beforeend',exchange\)/);
+  assert.doesNotMatch(app,/\$\('#chat'\)\.innerHTML\+=/);
+  assert.match(app,/Inspect the displayed artifact fields/);
   assert.match(app,/does not fill missing time segments, raw payloads, or root-cause conclusions/);
   assert.match(app,/不会补齐未提交的时间段、原始载荷或根因结论/);
+});
+
+test('localized live regions announce concise updates only',()=>{
+  assert.match(app,/\.scope-progress'\)\.ariaLabel=locale==='zh'\?'已完成阶段':'Completed stages'/);
+  assert.match(html,/id="stage-status"[^>]*role="status"[^>]*aria-live="polite"/);
+  assert.match(html,/id="page-content" class="page-content"><\/div>/);
+  assert.match(html,/id="chat" class="chat" role="log" aria-live="polite" aria-relevant="additions text"/);
+  assert.match(app,/\$\('#stage-status'\)\.textContent=/);
 });
 
 test('responsive layout removes the former desktop-only minimum width',()=>{

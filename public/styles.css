@@ -104,6 +104,17 @@ main { height: calc(100vh - 118px); min-height: 720px; grid-template-columns: mi
 }
 
 html { scroll-behavior: smooth; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 body {
   min-width: 0;
   background: var(--bg);
@@ -175,11 +186,20 @@ main { background: var(--bg); }
 }
 .snapshot-card .frozen-source code {
   min-width: 0;
-  overflow: hidden;
   color: #405573;
   font: 11px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.artifact-registry details { min-width: 0; color: var(--cyan); }
+.artifact-registry summary { cursor: pointer; font-weight: 700; white-space: nowrap; }
+.artifact-registry details code {
+  display: block;
+  max-width: 260px;
+  margin-top: 6px;
+  color: #405573;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 .card-head span, .status, .count { font-weight: 800; font-variant-numeric: tabular-nums; }
 .frozen-source, code, pre, .summary-metric small { font-variant-numeric: tabular-nums; }

@@ -33,10 +33,11 @@
       <section id="command-strip" class="command-strip" aria-label="Investigation summary"></section>
       <div id="role-boundary" class="role-boundary"></div>
       <div id="investigation-chain" class="artifact-chain" aria-label="Investigation lifecycle"></div>
-      <div id="page-content" class="page-content" aria-live="polite"></div>
+      <div id="stage-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div id="page-content" class="page-content"></div>
       <footer><b>Atlas safeguards active</b><span>Human review required</span><span>root_cause_inferred=false</span><span>Authorized IR/LL only</span></footer>
     </section>
-    <aside class="assistant-rail" data-layout-column="assist" aria-label="Read-only investigation assistant"><div class="assistant-head"><span class="spark" aria-hidden="true">✦</span><div><p class="eyebrow">ATLAS INVESTIGATION ASSIST</p><h2>Atlas Investigation Assistant</h2></div><i>LOCAL</i></div><div class="assistant-note"><b>REVIEW SUPPORT · READ ONLY</b><p>Explains the selected frozen snapshot, artifact fields, and investigation flow. Its answers support review only; it cannot infer root cause, modify artifacts, approve findings, or perform governance actions.</p></div><div id="chat" class="chat" aria-live="polite"></div><div id="suggestions" class="suggestions"></div></aside>
+    <aside class="assistant-rail" data-layout-column="assist" aria-label="Read-only investigation assistant"><div class="assistant-head"><span class="spark" aria-hidden="true">✦</span><div><p class="eyebrow">ATLAS INVESTIGATION ASSIST</p><h2>Atlas Investigation Assistant</h2></div><i>LOCAL</i></div><div class="assistant-note"><b>REVIEW SUPPORT · READ ONLY</b><p>Explains the selected frozen snapshot, artifact fields, and investigation flow. Its answers support review only; it cannot infer root cause, modify artifacts, approve findings, or perform governance actions.</p></div><div id="chat" class="chat" role="log" aria-live="polite" aria-relevant="additions text"></div><div id="suggestions" class="suggestions"></div></aside>
   </main>
   <dialog id="provenance-drawer"><div class="drawer-head"><div><p class="eyebrow">DATA SOURCE / PROVENANCE</p><h2 id="provenance-title">Source & frozen manifest</h2></div><button type="button" id="provenance-close" aria-label="Close">×</button></div><div id="provenance-content"></div></dialog>
   <script type="module" src="/app.js"></script>
