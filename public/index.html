@@ -1,35 +1,45 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Atlas Runtime Governance Infrastructure V3 — frozen sanitized demonstration data">
-  <title>Atlas 天枢 · Runtime Governance Infrastructure</title><link rel="stylesheet" href="/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Atlas Runtime Governance Infrastructure — frozen, sanitized investigation workspace demonstration">
+  <meta name="theme-color" content="#08162d">
+  <title>Atlas 天枢 · Runtime Governance Infrastructure</title>
+  <link rel="icon" href="/assets/atlas-logo.png">
+  <link rel="alternate" hreflang="en" href="https://atlas-investigation-ui.vercel.app/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://atlas-investigation-ui.vercel.app/zh/">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#page-content">Skip to investigation details</a>
   <header class="topbar">
     <a class="brand" href="/en/" aria-label="SensorDeck and Atlas 天枢"><img src="/assets/sensordeck-logo.png" alt="SensorDeck"><span class="brand-divider"></span><img src="/assets/atlas-logo.png" alt="Atlas 天枢"></a>
     <nav id="global-nav" class="global-nav" aria-label="Global navigation">
-      <button data-page="overview" class="active">Runtime Overview</button><button data-page="datasets">Datasets</button><button data-page="ep">Evidence Packs</button><button data-page="investigations">Investigations</button><button data-page="rga">Historical RGA</button><button data-page="egp">Sensor Engagement</button><button data-page="vault">Assist Vault</button><button data-page="cto">CTO Dashboard</button>
+      <button type="button" data-page="overview" class="active">Runtime Overview</button><button type="button" data-page="datasets">Datasets</button><button type="button" data-page="ep">Evidence Packs</button><button type="button" data-page="investigations">Investigations</button><button type="button" data-page="rga">Historical RGA</button><button type="button" data-page="egp">Sensor Engagement</button><button type="button" data-page="vault">Assist Vault</button><button type="button" data-page="cto">CTO Dashboard</button>
     </nav>
-    <div class="header-actions"><nav class="language-switcher" aria-label="Language"><a data-locale="en" href="/en/">English</a><span>|</span><a data-locale="zh" href="/zh/">中文</a></nav><button id="provenance-button" class="official-link">Provenance</button><a id="back-link" class="official-link" href="https://www.sensordeck.ai/atlas-demo">Back to official demo page</a></div>
+    <div class="header-actions"><nav class="language-switcher" aria-label="Language"><a data-locale="en" href="/en/">English</a><span aria-hidden="true">|</span><a data-locale="zh" href="/zh/">中文</a></nav><button type="button" id="provenance-button" class="official-link">Provenance</button><a id="back-link" class="official-link" href="https://sensordeck.tech/en/demo">Back to official demo page</a></div>
   </header>
-  <div class="boundary"><strong id="declaration">Atlas v0.1.0 frozen baseline · sanitized static demo · not live data</strong><span class="boundary-rule">No Jetson/NUC · no CLI · no backend · human-governed investigation</span></div>
+  <div class="boundary" role="note"><strong id="declaration">Atlas v0.1.0 frozen baseline · sanitized static demo · not live data</strong><span class="boundary-rule">No Jetson/NUC · no CLI · no backend · human-governed investigation</span></div>
   <main>
-    <aside class="queue" data-layout-column="queue">
+    <aside class="queue" data-layout-column="queue" aria-label="Investigation queue">
       <div class="panel-title"><div><p class="eyebrow">REF INVESTIGATION QUEUE</p><h2>Runtime signals</h2></div><span class="count">1 FROZEN</span></div>
-      <label class="search"><span>⌕</span><input id="case-search" type="search" placeholder="Search REF investigations" aria-label="Search investigations"></label>
+      <label class="search"><span aria-hidden="true">⌕</span><input id="case-search" type="search" placeholder="Search REF investigations" aria-label="Search investigations"></label>
       <div id="case-list" class="case-list"></div>
-      <div class="scope-card"><span>INVESTIGATION PROGRESS</span><strong>6 / 10 stages completed</strong><p>Current: Tier Candidate<br>Next: Generate Sensor Engagement Pack EGP</p></div>
+      <div class="scope-card"><span>INVESTIGATION PROGRESS</span><strong>Stage 6 of 10 · 5 completed</strong><div class="scope-progress" role="progressbar" aria-label="Completed stages" aria-valuemin="0" aria-valuemax="10" aria-valuenow="5"><i></i></div><p>Current: Tier Candidate<br>Next: Generate Sensor Engagement Pack EGP</p></div>
     </aside>
-    <section class="workspace" data-layout-column="workspace">
-      <div class="workspace-head"><div><p class="eyebrow" id="page-eyebrow">ATLAS INVESTIGATION WORKSPACE</p><h1 id="page-title">Runtime investigation</h1><p id="page-subtitle"></p></div><div class="head-controls"><div class="view-switcher" aria-label="Data boundary"><button data-view="oem" class="active">OEM View</button><button data-view="fae">Sensor FAE View</button></div><span id="case-status" class="status">FROZEN</span></div></div>
+    <section class="workspace" data-layout-column="workspace" aria-label="Investigation workspace">
+      <div class="workspace-head"><div><p class="eyebrow" id="page-eyebrow">ATLAS INVESTIGATION WORKSPACE</p><h1 id="page-title">Runtime investigation</h1><p id="page-subtitle"></p></div><div class="head-controls"><div class="view-switcher" aria-label="Data boundary"><button type="button" data-view="oem" class="active">OEM View</button><button type="button" data-view="fae">Sensor FAE View</button></div><span id="case-status" class="status">FROZEN</span></div></div>
+      <section id="command-strip" class="command-strip" aria-label="Investigation summary"></section>
       <div id="role-boundary" class="role-boundary"></div>
       <div id="investigation-chain" class="artifact-chain" aria-label="Investigation lifecycle"></div>
+      <div id="stage-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
       <div id="page-content" class="page-content"></div>
       <footer><b>Atlas safeguards active</b><span>Human review required</span><span>root_cause_inferred=false</span><span>Authorized IR/LL only</span></footer>
     </section>
-    <aside class="assistant-rail" data-layout-column="assist"><div class="assistant-head"><span class="spark">✦</span><div><p class="eyebrow">ATLAS INVESTIGATION ASSIST</p><h2>Atlas Investigation Assistant</h2></div><i>LOCAL</i></div><div class="assistant-note"><b>REVIEW SUPPORT · READ ONLY</b><p>Explains the selected frozen snapshot, artifact fields, and investigation flow. Its answers support review only; it cannot infer root cause, modify artifacts, approve findings, or perform governance actions.</p></div><div id="chat" class="chat"></div><div id="suggestions" class="suggestions"></div></aside>
+    <aside class="assistant-rail" data-layout-column="assist" aria-label="Read-only investigation assistant"><div class="assistant-head"><span class="spark" aria-hidden="true">✦</span><div><p class="eyebrow">ATLAS INVESTIGATION ASSIST</p><h2>Atlas Investigation Assistant</h2></div><i>LOCAL</i></div><div class="assistant-note"><b>REVIEW SUPPORT · READ ONLY</b><p>Explains the selected frozen snapshot, artifact fields, and investigation flow. Its answers support review only; it cannot infer root cause, modify artifacts, approve findings, or perform governance actions.</p></div><div id="chat" class="chat" role="log" aria-live="polite" aria-relevant="additions text"></div><div id="suggestions" class="suggestions"></div></aside>
   </main>
-  <dialog id="provenance-drawer"><div class="drawer-head"><div><p class="eyebrow">DATA SOURCE / PROVENANCE</p><h2 id="provenance-title">Source & integrity</h2></div><button id="provenance-close" aria-label="Close">×</button></div><div id="provenance-content"></div></dialog>
+  <dialog id="provenance-drawer"><div class="drawer-head"><div><p class="eyebrow">DATA SOURCE / PROVENANCE</p><h2 id="provenance-title">Source & frozen manifest</h2></div><button type="button" id="provenance-close" aria-label="Close">×</button></div><div id="provenance-content"></div></dialog>
   <script type="module" src="/app.js"></script>
-</body></html>
+</body>
+</html>
